@@ -7,11 +7,11 @@ export default function LoginScreen({ navigation }: NativeStackScreenProps<RootS
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   return (
-    <AuthLayout title="Roupa limpa, sem fila." subtitle="Reserve, abra e acompanhe sua lavagem pelo celular.">
+    <AuthLayout title="Roupa limpa, sem fila." subtitle="Explore a experiência LyP em uma demonstração interativa.">
       <Field label="E-mail" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
       <Field label="Senha" value={password} onChangeText={setPassword} secureTextEntry />
-      {/* Fase 1: entra direto. Na Fase 2 valida no servidor. */}
-      <PrimaryButton title="Entrar" onPress={() => navigation.replace('Main')} />
+      {/* Acesso de demonstração: não valida nem cria uma conta. */}
+      <PrimaryButton title="Entrar na demonstração" onPress={() => navigation.replace('Main')} />
       <LinkText title="Esqueci minha senha" onPress={() => navigation.navigate('ForgotPassword')} />
       <LinkText title="Ainda não tem conta? Cadastre-se" onPress={() => navigation.navigate('SignUp')} />
     </AuthLayout>

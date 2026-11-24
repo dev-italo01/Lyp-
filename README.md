@@ -4,7 +4,7 @@
 
 **Reserve, abra e acompanhe sua lavagem pelo celular.**
 
-Aplicativo para uma lavanderia self-service com 6 máquinas: 3 secadoras e 3 lavadoras.
+Protótipo interativo para uma lavanderia self-service com 6 máquinas: 3 secadoras e 3 lavadoras.
 
 ![Fase](https://img.shields.io/badge/fase-1%20em%20andamento-FFC93C?style=for-the-badge&labelColor=0E2A47)
 ![React Native](https://img.shields.io/badge/React%20Native-Expo-19B6C9?style=for-the-badge&labelColor=0E2A47)
@@ -19,13 +19,15 @@ Aplicativo para uma lavanderia self-service com 6 máquinas: 3 secadoras e 3 lav
 
 O cliente vê o status das máquinas em tempo real, reserva uma delas, abre a porta pelo celular e recebe um aviso quando as roupas ficam prontas. Sem fila, sem chave e sem ficar olhando o relógio.
 
+> **Estado atual:** o app está em modo de demonstração com dados simulados. Ainda não se conecta a contas, sensores, trancas, notificações ou reservas reais.
+
 ## Destaques
 
-- 🧺 **Ambiente da lavanderia no celular:** secadoras em cima, lavadoras embaixo, com status, tempo restante e roupas girando.
-- 🔒 **Abertura pelo celular:** a tranca fica sempre fechada e só abre quando o cliente está perto e toca em **Abrir**.
+- 🧺 **Ambiente da lavanderia no celular:** secadoras em cima e lavadoras embaixo, com estados ilustrativos.
+- 🔒 **Abertura pelo celular:** prevista para uma etapa futura, condicionada à proximidade e à integração com a tranca.
 - 📲 **Reserva ou QR Code:** reservar com antecedência ou ler o QR Code da máquina ao chegar.
-- ⏱️ **Tempo restante:** os sensores nas máquinas detectam o início e o fim do ciclo.
-- 🔔 **Avisos:** fim do ciclo, lembrete de retirada e aviso de máquina livre.
+- ⏱️ **Tempo restante:** previsto para quando os sensores detectarem o início e o fim do ciclo.
+- 🔔 **Avisos:** previstos para uma etapa futura, após integração de notificações.
 - 🧭 **Minhas máquinas:** tudo o que o cliente reservou ou está usando, em uma aba só.
 - 📊 **Tela da CEO:** extrato por período, painel das máquinas e gestão de usuários.
 
@@ -111,7 +113,7 @@ Para mostrar as telas aqui:
 <summary><strong>Regras principais do sistema</strong></summary>
 
 - A reserva dura até 15 minutos. Se a tranca não for aberta nesse tempo, a reserva expira.
-- Cada usuário tem uma reserva ou vínculo ativo por vez.
+- Cada usuário pode ter no máximo uma reserva ativa por vez. Usar uma máquina presencialmente não impede o uso simultâneo de outras máquinas livres.
 - Ao abrir a tranca, a reserva é cumprida e a máquina passa a "Em uso". Se o ciclo não começar em 3 minutos depois que a porta fechar, a máquina volta a ficar livre, sem falta.
 - O acesso presencial por QR Code dura 5 minutos e não conta falta.
 - Cancelamento tardio ou reserva não usada contam como falta, com bloqueios temporários progressivos.
@@ -154,6 +156,8 @@ npx expo start
 ```
 
 Leia o QR Code do terminal com o Expo Go, com o celular na mesma rede Wi-Fi do computador.
+
+Na demonstração, é possível explorar a reserva, o uso presencial e os estados das máquinas. Essas ações alteram apenas o estado temporário em memória e são reiniciadas ao recarregar o app. O contador de ciclo, a expiração automática da reserva, a proximidade e a abertura da porta não são simulados.
 
 ## Documentação
 

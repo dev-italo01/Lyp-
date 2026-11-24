@@ -41,6 +41,15 @@ export function StatusPill({ status }: { status: MachineStatus }) {
   );
 }
 
+export function DemoNotice({ compact = false }: { compact?: boolean }) {
+  return (
+    <View style={[s.demoNotice, compact && s.demoNoticeCompact]} accessibilityRole="text">
+      <Text style={s.demoTitle}>MODO DEMONSTRAÇÃO</Text>
+      {!compact && <Text style={s.demoCopy}>Dados simulados. Não há conexão com máquinas, sensores ou trancas.</Text>}
+    </View>
+  );
+}
+
 export function Wordmark({ size = 36, color = colors.white }: { size?: number; color?: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
@@ -84,4 +93,8 @@ const s = StyleSheet.create({
   heroTitle: { fontFamily: fonts.bold, fontSize: 26, color: colors.white, marginTop: 18 },
   heroSub: { fontFamily: fonts.body, fontSize: 15, color: '#B9D3E4' },
   sheet: { flex: 1, backgroundColor: colors.enamel, borderTopLeftRadius: 32, borderTopRightRadius: 32, marginTop: -28 },
+  demoNotice: { backgroundColor: '#FFF4CE', borderColor: '#E6C45A', borderWidth: 1, borderRadius: 12, padding: 12, gap: 3 },
+  demoNoticeCompact: { alignSelf: 'flex-start', paddingVertical: 7, paddingHorizontal: 10 },
+  demoTitle: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.6, color: colors.ink },
+  demoCopy: { fontFamily: fonts.body, fontSize: 12, lineHeight: 17, color: colors.inkSoft },
 });

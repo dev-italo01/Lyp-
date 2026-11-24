@@ -9,11 +9,11 @@ export default function ForgotPasswordScreen({ navigation }: NativeStackScreenPr
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
   return (
-    <AuthLayout title="Recuperar senha" subtitle="Enviaremos o passo a passo para o seu e-mail.">
+    <AuthLayout title="Recuperar senha" subtitle="A recuperação será ativada quando a autenticação estiver conectada.">
       <Field label="E-mail" value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" />
-      {/* Fase 1: só simula o envio. Na Fase 2 chama o servidor. */}
-      <PrimaryButton title="Enviar" onPress={() => setSent(true)} />
-      {sent && <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.muted }}>Pronto. Se o e-mail estiver cadastrado, você receberá as instruções.</Text>}
+      {/* Evita afirmar que uma mensagem real foi enviada. */}
+      <PrimaryButton title="Ver demonstração" onPress={() => setSent(true)} />
+      {sent && <Text style={{ fontFamily: fonts.body, fontSize: 14, color: colors.muted }}>Nenhum e-mail foi enviado. Este fluxo depende da integração de autenticação.</Text>}
       <LinkText title="Voltar ao login" onPress={() => navigation.navigate('Login')} />
     </AuthLayout>
   );
